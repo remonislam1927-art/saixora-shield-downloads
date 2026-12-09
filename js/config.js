@@ -25,7 +25,7 @@ releases: {
 
     staffAndroid: {
         label: "Staff Shield for Android",
-        version: "2.0.3",
+        version: "2.0.4",
         fileName: "saixora-staff-shield-android.apk",
         url: "downloads/saixora-staff-shield-android.apk",
         ready: true
