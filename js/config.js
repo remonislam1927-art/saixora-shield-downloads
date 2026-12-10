@@ -9,7 +9,7 @@ window.SAIXORA_CONFIG = {
 releases: {
     windows: {
         label: "Device Shield for Windows",
-        version: "2.0.4",
+        version: "2.0.5",
         fileName: "saixora-device-shield-windows-x64.exe",
         url: "downloads/saixora-device-shield-windows-x64.exe",
         ready: true
@@ -17,7 +17,7 @@ releases: {
 
     android: {
         label: "Device Shield for Android",
-        version: "2.0.7",
+        version: "2.0.8",
         fileName: "saixora-device-shield-android.apk",
         url: "downloads/saixora-device-shield-android.apk",
         ready: true
@@ -33,7 +33,7 @@ releases: {
 
     adminAndroid: {
         label: "Admin Shield for Android",
-        version: "2.0.6",
+        version: "2.0.7",
         fileName: "saixora-admin-shield-android.apk",
         url: "downloads/saixora-admin-shield-android.apk",
         ready: true
