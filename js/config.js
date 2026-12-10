@@ -25,7 +25,7 @@ releases: {
 
     staffAndroid: {
         label: "Staff Shield for Android",
-        version: "2.0.4",
+        version: "2.0.5",
         fileName: "saixora-staff-shield-android.apk",
         url: "downloads/saixora-staff-shield-android.apk",
         ready: true
@@ -33,7 +33,7 @@ releases: {
 
     adminAndroid: {
         label: "Admin Shield for Android",
-        version: "2.0.5",
+        version: "2.0.6",
         fileName: "saixora-admin-shield-android.apk",
         url: "downloads/saixora-admin-shield-android.apk",
         ready: true
