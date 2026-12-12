@@ -9,7 +9,7 @@ window.SAIXORA_CONFIG = {
 releases: {
     windows: {
         label: "Device Shield for Windows",
-        version: "2.0.5",
+        version: "2.0.6",
         fileName: "saixora-device-shield-windows-x64.exe",
         url: "downloads/saixora-device-shield-windows-x64.exe",
         ready: true
