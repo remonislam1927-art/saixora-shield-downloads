@@ -17,7 +17,7 @@ releases: {
 
     android: {
         label: "Device Shield for Android",
-        version: "2.0.8",
+        version: "2.0.9",
         fileName: "saixora-device-shield-android.apk",
         url: "downloads/saixora-device-shield-android.apk",
         ready: true
