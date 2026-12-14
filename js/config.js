@@ -33,7 +33,7 @@ releases: {
 
     adminAndroid: {
         label: "Admin Shield for Android",
-        version: "2.0.9",
+        version: "2.0.10",
         fileName: "saixora-admin-shield-android.apk",
         url: "downloads/saixora-admin-shield-android.apk",
         ready: true
