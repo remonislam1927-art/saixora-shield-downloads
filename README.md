@@ -64,7 +64,7 @@ Edit `js/config.js` before production:
 - `ownerPortfolio`: currently set to the supplied founder portfolio.
 - `releases`: real package URLs, file names, versions and readiness flags.
 
-Replace `YOUR-DOMAIN-HERE` in `sitemap.xml` before submitting the sitemap to search engines.
+Canonical domain configured in \sitemap.xml\: https://remonislam1927-art.github.io/saixora-shield-downloads/
 
 ## Privacy and legal publication checklist
 

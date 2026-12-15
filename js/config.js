@@ -4,7 +4,7 @@ window.SAIXORA_CONFIG = {
   tagline: "You Think. I Build.",
   ownerName: "Md Remon Islam",
   ownerPortfolio: "https://remonislam1927-art.github.io/portfolio-website/",
-  supportEmail: "remonislam1927@gmail.com",
+  supportEmail: "saixoratechnology@gmail.com",
   websiteUrl: "https://remonislam1927-art.github.io/saixora-shield-downloads/",
   effectiveDate: "December 15, 2026",
   signingCertificate: {
