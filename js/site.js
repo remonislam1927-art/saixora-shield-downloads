@@ -23,6 +23,7 @@
     ["Product", "product.html", "product"],
     ["Benefits", "benefits.html", "benefits"],
     ["Downloads", "downloads.html", "downloads"],
+    ["Security", "security.html", "security"],
     ["Company", "about.html", "about"]
   ];
   const navLink = ([label, url, key]) => `<a href="${url}" ${page === key ? 'aria-current="page"' : ""}>${label}</a>`;
@@ -67,11 +68,11 @@
           </div>
           <div class="footer-col"><h3>Explore</h3><a href="product.html">SAIXORA Shield</a><a href="benefits.html">Product Benefits</a><a href="downloads.html">Downloads</a><a href="about.html">About the Company</a></div>
           <div class="footer-col"><h3>Company</h3><a href="owner.html">Owner / Founder</a><a href="contact.html">Contact</a><a href="about.html#vision">Vision & Mission</a><a href="${cfg.ownerPortfolio || "https://remonislam1927-art.github.io/portfolio-website/"}" target="_blank" rel="noopener noreferrer">Founder Portfolio ↗</a></div>
-          <div class="footer-col"><h3>Legal</h3><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a><a href="license.html">Software License</a><a href="copyright.html">Copyright & Notices</a></div>
+          <div class="footer-col"><h3>Legal</h3><a href="terms.html">Terms & Conditions</a><a href="privacy.html">Privacy Policy</a><a href="license.html">Software License</a><a href="security.html">Security &amp; Permissions</a><a href="copyright.html">Copyright &amp; Notices</a></div>
         </div>
         <div class="footer-bottom">
           <span>© <span data-year></span> SAIXORA Technology. All rights reserved.</span>
-          <div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="copyright.html">Copyright</a></div>
+          <div class="footer-legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="security.html">Security</a><a href="copyright.html">Copyright</a></div>
         </div>
       </div>
     </footer>
@@ -133,6 +134,12 @@
       const versionTarget = document.querySelector(`[data-version="${key}"]`);
       if (versionTarget) versionTarget.textContent = release.version;
     }
+    if (release.packageId) {
+      document.querySelectorAll(`[data-package="${key}"]`).forEach(el => el.textContent = release.packageId);
+    }
+    if (release.sha256) {
+      document.querySelectorAll(`[data-sha256="${key}"]`).forEach(el => el.textContent = release.sha256);
+    }
     button.addEventListener("click", event => {
       if (!release.ready) {
         event.preventDefault();
@@ -165,6 +172,20 @@
   }
 
 
+
+  if (cfg.signingCertificate) {
+    document.querySelectorAll("[data-cert-sha256]").forEach(el => el.textContent = cfg.signingCertificate.sha256 || "");
+    document.querySelectorAll("[data-cert-owner]").forEach(el => el.textContent = cfg.signingCertificate.owner || "");
+  }
+  if (cfg.releases) {
+    Object.keys(cfg.releases).forEach(k => {
+      const r = cfg.releases[k];
+      if (!r) return;
+      document.querySelectorAll(`[data-version="${k}"]`).forEach(el => { if (r.version) el.textContent = r.version; });
+      document.querySelectorAll(`[data-package="${k}"]`).forEach(el => { if (r.packageId) el.textContent = r.packageId; });
+      document.querySelectorAll(`[data-sha256="${k}"]`).forEach(el => { if (r.sha256) el.textContent = r.sha256; });
+    });
+  }
   if (cfg.websiteUrl) {
     const baseUrl = cfg.websiteUrl.endsWith("/") ? cfg.websiteUrl : cfg.websiteUrl + "/";
     let canonical = document.querySelector('link[rel="canonical"]');

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030914">
+  <meta name="description" content="Official SAIXORA Shield security architecture, Android permissions transparency, Google Mobile Unwanted Software compliance, and cryptographic APK verification.">
+  <meta name="author" content="SAIXORA Technology">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Security, Permissions &amp; Verification &mdash; SAIXORA Shield">
+  <meta property="og:description" content="Verify official SAIXORA Technology release certificates, SHA-256 APK checksums, and transparent Android permission disclosures.">
+  <meta property="og:url" content="https://remonislam1927-art.github.io/saixora-shield-downloads/security.html">
+  <meta property="og:image" content="https://remonislam1927-art.github.io/saixora-shield-downloads/assets/favicon.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>Security &amp; Permissions &mdash; SAIXORA Shield</title>
+</head>
+<body data-page="security">
+  <div data-site-header></div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Trust, Compliance &amp; Verification</span>
+        <h1>Security &amp; <span class="gradient-text">Permissions.</span></h1>
+        <p>Full technical transparency for schools, IT administrators, and platform security reviewers: signing certificates, SHA-256 checksums, and why each permission exists.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-grid">
+        <article class="prose">
+          <div class="callout">
+            <strong>Official Android Release Signing Certificate:</strong><br>
+            <strong>Issuer / Owner:</strong> <code data-cert-owner>CN=SAIXORA Technology, OU=Institutional Security, O=SAIXORA Technology, L=Jangipur, ST=West Bengal, C=IN</code><br>
+            <strong>Certificate SHA-256 Fingerprint:</strong><br>
+            <code style="word-break:break-all;" data-cert-sha256>85:C4:5E:D4:BE:68:0E:68:72:E3:20:C7:BD:DD:D2:84:C5:99:8E:AF:59:85:BE:B8:94:95:63:14:72:4B:2C:6A</code>
+          </div>
+
+          <h2>1. Core Security &amp; Transparency Guarantees</h2>
+          <ul>
+            <li><strong>Permanent Release Signing:</strong> Every official Android release of Device Shield, Admin Shield, and Staff Shield is signed with our dedicated 2048-bit RSA release key belonging to <strong>SAIXORA Technology</strong> (never debug-signed).</li>
+            <li><strong>Strict HTTPS/TLS Transport:</strong> All Android manifests enforce <code>android:usesCleartextTraffic="false"</code> and <code>android:allowBackup="false"</code>. Authentication uses signed Bearer JWT tokens over HTTPS.</li>
+            <li><strong>Zero Ads, Zero Trackers, Zero Stealth:</strong> Every app has a visible launcher icon, persistent status notification during active background protection, visible on-screen recording indicator, and clean Master PIN unlock/uninstall controls.</li>
+            <li><strong>Authorized Institutional Scope:</strong> Device Shield is built strictly for school-owned interactive panels, smart-class tablets, and computer-lab PCs managed by institutional IT administrators.</li>
+          </ul>
+
+          <h2>2. Android Permissions Transparency by Application</h2>
+
+          <h3>A. SAIXORA Device Shield (<code>com.saixora.deviceshield</code>)</h3>
+          <p>Installed solely on school-owned classroom devices to enforce scheduled access control:</p>
+          <ul>
+            <li><code>BIND_DEVICE_ADMIN</code> &mdash; Prevents unauthorised students from uninstalling classroom protection without entering the school's Master PIN. Administrators can disable and uninstall cleanly inside the app at any time.</li>
+            <li><code>SYSTEM_ALERT_WINDOW</code> &mdash; Displays the full-screen institutional classroom lock screen and blocked-app warning when no authorised session is active.</li>
+            <li><code>PACKAGE_USAGE_STATS</code> &amp; <code>QUERY_ALL_PACKAGES</code> &mdash; Allows the school administrator to view installed classroom apps and block non-educational apps during active periods.</li>
+            <li><code>FOREGROUND_SERVICE_MEDIA_PROJECTION</code> &mdash; Powers explicit, administrator-initiated Live View and session recording with user-approved MediaProjection consent and visible active-capture status.</li>
+            <li><code>RECEIVE_BOOT_COMPLETED</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code> &mdash; Restores classroom lock status automatically after device restart and maintains visible foreground protection.</li>
+            <li><code>REQUEST_INSTALL_PACKAGES</code> &mdash; Allows administrators to apply signed official updates from the SAIXORA release channel.</li>
+          </ul>
+
+          <h3>B. SAIXORA Admin Shield (<code>com.saixora.adminshield</code>)</h3>
+          <p>Installed on authorised school principal and IT administrator phones:</p>
+          <ul>
+            <li><code>RECORD_AUDIO</code> &amp; <code>MODIFY_AUDIO_SETTINGS</code> &mdash; Used strictly when the administrator presses and holds Push-to-Talk to broadcast live classroom audio announcements.</li>
+            <li><code>POST_NOTIFICATIONS</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code> &mdash; Delivers real-time tamper and blocked-app security alerts from protected classrooms.</li>
+            <li><code>READ_MEDIA_VIDEO</code> / MediaStore Save &mdash; Saves authorised classroom session recordings to <code>Movies/Saixora Shield</code> on the administrator's phone.</li>
+            <li><code>REQUEST_INSTALL_PACKAGES</code> &mdash; Supports optional in-app installation of signed SAIXORA Admin Shield updates.</li>
+          </ul>
+
+          <h3>C. SAIXORA Staff Shield (<code>com.saixora.staffshield</code>)</h3>
+          <p>Installed on authorised teacher phones to start and end scheduled classroom periods:</p>
+          <ul>
+            <li><code>INTERNET</code> &mdash; Authenticates teachers and synchronizes assigned schedules and active sessions over HTTPS.</li>
+            <li><code>POST_NOTIFICATIONS</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code> &mdash; Delivers classroom security alerts and schedule notifications.</li>
+            <li><code>REQUEST_INSTALL_PACKAGES</code> &mdash; Supports optional in-app installation of signed SAIXORA Staff Shield updates.</li>
+          </ul>
+
+          <h2>3. Official Package SHA-256 Verification</h2>
+          <p>Administrators and security reviewers can verify that any downloaded binary matches the official release hosted on this portal:</p>
+          <ul>
+            <li><strong>Device Shield Android</strong> (<code data-package="android">com.saixora.deviceshield</code> &middot; v<span data-version="android">2.0.12</span>)<br><code style="word-break:break-all;" data-sha256="android">4B86C5C6EF67F428A99DFDEDAD0300B9E9935D11A866D7B28D40118A7025195F</code></li>
+            <li><strong>Admin Shield Android</strong> (<code data-package="adminAndroid">com.saixora.adminshield</code> &middot; v<span data-version="adminAndroid">2.0.11</span>)<br><code style="word-break:break-all;" data-sha256="adminAndroid">65B0B8C8EBCD5BEF70FE4240FB15F24E401136C0A6A81C9D075A2BB94B7FDC6D</code></li>
+            <li><strong>Staff Shield Android</strong> (<code data-package="staffAndroid">com.saixora.staffshield</code> &middot; v<span data-version="staffAndroid">2.0.7</span>)<br><code style="word-break:break-all;" data-sha256="staffAndroid">9ABCF8558BCDBD173F38E38A12DE432D8DEDD162A71B89397D5E132DE745D4D8</code></li>
+            <li><strong>Device Shield Windows x64</strong> (v<span data-version="windows">2.0.8</span>)<br><code style="word-break:break-all;" data-sha256="windows">B0D671235F0B07CC21B0E4CE891AF0F19737326F54D31894A94CF6ACD6D681B7</code></li>
+          </ul>
+
+          <h2>4. Security Review &amp; Abuse Reporting</h2>
+          <p>Platform security reviewers (including Google Play Protect teams) and institutional IT officers may contact <a href="mailto:remonislam1927@gmail.com">remonislam1927@gmail.com</a> to request demo credentials, report suspected misuse, or verify release signatures.</p>
+        </article>
+
+        <aside class="card side-card">
+          <h3>Verification Links</h3>
+          <a href="downloads.html">Official Downloads</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Acceptable Use</a>
+          <a href="license.html">Software License</a>
+          <a href="contact.html">Security Contact</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+  <script src="js/config.js"></script>
+  <script src="js/site.js" defer></script>
+</body>
+</html>
