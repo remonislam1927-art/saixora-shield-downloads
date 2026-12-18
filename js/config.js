@@ -18,7 +18,7 @@ window.SAIXORA_CONFIG = {
       version: "2.0.8",
       fileName: "saixora-device-shield-windows-x64.exe",
       url: "downloads/saixora-device-shield-windows-x64.exe",
-      sha256: "B0D671235F0B07CC21B0E4CE891AF0F19737326F54D31894A94CF6ACD6D681B7",
+      sha256: "EEEAE9C610DA4F1A68E4487FD30B6F9D266AEA3EDBCCE60D50A9AA3F2B4F17ED",
       ready: true
     },
 
